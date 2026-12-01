@@ -9,7 +9,6 @@ import pandas as pd
 import streamlit as st
 
 from ecologits.electricity_mix_repository import electricity_mixes
-from ecologits.tracers.utils import llm_impacts
 
 from src.config.constants import COUNTRY_CODES, TIME_HORIZONS
 from src.core.formatting import (
@@ -21,6 +20,7 @@ from src.core.formatting import (
     format_pe,
     format_wcf,
 )
+from src.core.impact_calculator import compute_text_impacts
 from src.repositories.models import get_raw_model_names, load_models
 from src.ui.components.impacts import display_impacts
 
@@ -182,7 +182,7 @@ def _compute_row_tokens(row: dict) -> int:
 
 
 def _run_impacts(df_models: pd.DataFrame, row: dict, output_token_count: int):
-    """Run ecologits llm_impacts for a single row, returning formatted impacts or None."""
+    """Run ecologits impacts for a single row, returning formatted impacts or None."""
     model_selection = _split_model_selection(row[_COL_MODEL])
     if model_selection is None:
         return None
@@ -193,12 +193,11 @@ def _run_impacts(df_models: pd.DataFrame, row: dict, output_token_count: int):
     provider_raw, model_raw = raw_names
     location_code = _LOCATION_LABEL_TO_CODE.get(row.get(_COL_LOCATION, _DEFAULT_LOCATION), "WOR")
 
-    result = llm_impacts(
+    result = compute_text_impacts(
         provider=provider_raw,
         model_name=model_raw,
         output_token_count=output_token_count,
-        request_latency=float("inf"),
-        electricity_mix_zone=location_code,
+        datacenter_location=location_code,
     )
     if result.has_errors:
         return None

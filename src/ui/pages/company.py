@@ -3,10 +3,10 @@ import logging
 import streamlit as st
 
 from ecologits.electricity_mix_repository import electricity_mixes
-from ecologits.tracers.utils import llm_impacts
 
 from src.config.constants import COUNTRY_CODES, TIME_HORIZONS
 from src.core.formatting import format_impacts
+from src.core.impact_calculator import compute_text_impacts
 from src.repositories.electricity_mix import (
     format_country_name,
 )
@@ -89,12 +89,11 @@ def company_mode():
             return
         provider_raw, model_raw = raw_names
 
-        impacts = llm_impacts(
+        impacts = compute_text_impacts(
             provider=provider_raw,
             model_name=model_raw,
             output_token_count=output_tokens_count * time_horizon,
-            request_latency=float("inf"),
-            electricity_mix_zone=electricity_mix.zone,
+            datacenter_location=electricity_mix.zone,
         )
         display_model_warnings(impacts)
 

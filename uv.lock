@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = "==3.13.*"
 resolution-markers = [
     "sys_platform == 'win32'",
@@ -274,8 +274,8 @@ wheels = [
 
 [[package]]
 name = "ecologits"
-version = "0.11.2"
-source = { git = "https://github.com/mlco2/ecologits#c739e8d61f6a12a85864adb698ab85623fe70f3c" }
+version = "0.12.0"
+source = { git = "https://github.com/mlco2/ecologits?tag=0.12.0#ec1a73503616b83827305e2f89b9c5da0f65d177" }
 dependencies = [
     { name = "packaging" },
     { name = "pydantic" },
@@ -311,7 +311,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "ecologits", git = "https://github.com/mlco2/ecologits" },
+    { name = "ecologits", git = "https://github.com/mlco2/ecologits?tag=0.12.0" },
     { name = "openpyxl", specifier = ">=3.1.0" },
     { name = "pandas", specifier = ">=3.0.5" },
     { name = "pint", specifier = ">=0.24.4" },

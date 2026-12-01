@@ -17,10 +17,16 @@ _MODES = ["1 vs 1", "Model mapping"]
 # Default selection for "Model mapping" as (provider, raw model name).
 # Order matters: kept as listed when all are available for the task.
 _DEFAULT_MAPPING_MODELS = [
-    ("anthropic", "claude-fable-5-1"),
-    ("openai", "gpt-6-astra"),
+    ("anthropic", "claude-fable-5-2"),
+    ("openai", "gpt-6.2-astra"),
+    ("google_genai", "gemini-4-argon"),
     ("mistralai", "zai-glm-5-3"),
-    ("google_genai", "gemini-3.8-flash"),
+]
+
+# Default selection for "1 vs 1" as (provider, raw model name): Model A, Model B.
+_DEFAULT_DUEL_MODELS = [
+    ("anthropic", "claude-fable-5-2"),
+    ("google_genai", "gemini-4-argon"),
 ]
 
 # Default selection for video "Model mapping" as (provider, raw model name).
@@ -380,9 +386,9 @@ def _default_option_index(model_options, key: tuple[str, str], fallback: int) ->
 
 def _one_vs_one(scenario, model_options) -> None:
     labels = list(model_options)
-    default_a = _default_option_index(model_options, _DEFAULT_MAPPING_MODELS[0], 0)
+    default_a = _default_option_index(model_options, _DEFAULT_DUEL_MODELS[0], 0)
     default_b = _default_option_index(
-        model_options, _DEFAULT_MAPPING_MODELS[1], 1 if len(labels) > 1 else 0
+        model_options, _DEFAULT_DUEL_MODELS[1], 1 if len(labels) > 1 else 0
     )
     col_a, col_impact, col_b = st.columns([2, 4, 2], gap="large", vertical_alignment="center")
     with col_a:

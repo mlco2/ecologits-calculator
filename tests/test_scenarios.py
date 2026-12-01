@@ -1,7 +1,35 @@
 from src.config.scenarios import SCENARIOS
 from src.core.formatting import format_impacts
-from src.core.impact_calculator import compute_scenario_impacts
+from src.core.impact_calculator import compute_scenario_impacts, compute_text_impacts
 from src.repositories.video_models import load_video_models
+
+
+def test_compute_text_impacts_maps_google_provider():
+    impacts = compute_text_impacts("google_genai", "gemini-3.5-flash", 1000)
+
+    assert not impacts.has_errors
+
+
+def test_compute_text_impacts_matches_deprecated_helper():
+    from ecologits.tracers.utils import llm_impacts
+
+    expected = llm_impacts(
+        provider="openai",
+        model_name="gpt-5.5",
+        output_token_count=1000,
+        request_latency=float("inf"),
+        electricity_mix_zone="FRA",
+    )
+    actual = compute_text_impacts("openai", "gpt-5.5", 1000, datacenter_location="FRA")
+
+    assert actual.energy.value == expected.energy.value
+    assert actual.gwp.value == expected.gwp.value
+
+
+def test_compute_text_impacts_supports_huggingface_models():
+    impacts = compute_text_impacts("huggingface_hub", "CohereForAI/aya-23-8B", 1000)
+
+    assert not impacts.has_errors
 
 
 def test_scenarios_include_text_and_video():

@@ -58,6 +58,16 @@ class TestJSONModelFiltering:
             assert isinstance(model["provider"], str)
             assert isinstance(model["name"], str)
 
+    def test_model_aliases_are_unique(self) -> None:
+        """Aliases are the UI labels, so duplicates would make models unselectable."""
+        json_path = Path(__file__).resolve().parent.parent / "src" / "config" / "models_recent.json"
+
+        with open(json_path) as f:
+            models = json.load(f)["models"]
+
+        aliases = [model["alias"] for model in models]
+        assert len(aliases) == len(set(aliases))
+
     def test_model_filtering_works(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """Should correctly filter models based on the main models list."""
         repo_models = [

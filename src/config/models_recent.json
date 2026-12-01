@@ -1,6 +1,7 @@
 {
-  "last_updated": "2026-09-30",
+  "last_updated": "2026-12-01",
   "models": [
+    { "provider": "anthropic", "name": "claude-fable-5-2", "alias": "Claude Fable 5.2" },
     { "provider": "anthropic", "name": "claude-fable-5-1", "alias": "Claude Fable 5.1" },
     { "provider": "anthropic", "name": "claude-fable-5", "alias": "Claude Fable 5" },
     { "provider": "anthropic", "name": "claude-opus-5-5", "alias": "Claude Opus 5.5" },
@@ -9,8 +10,12 @@
     { "provider": "anthropic", "name": "claude-sonnet-5-5", "alias": "Claude Sonnet 5.5" },
     { "provider": "anthropic", "name": "claude-sonnet-5", "alias": "Claude Sonnet 5" },
     { "provider": "anthropic", "name": "claude-sonnet-4-6", "alias": "Claude Sonnet 4.6" },
+    { "provider": "anthropic", "name": "claude-haiku-5-5", "alias": "Claude Haiku 5.5" },
     { "provider": "anthropic", "name": "claude-haiku-4-5-20251001", "alias": "Claude Haiku 4.5" },
 
+    { "provider": "openai", "name": "gpt-6.2-astra", "alias": "GPT 6.2 Astra" },
+    { "provider": "openai", "name": "gpt-6.2-sol", "alias": "GPT 6.2 Sol" },
+    { "provider": "openai", "name": "gpt-6.1-terra", "alias": "GPT 6.1 Terra" },
     { "provider": "openai", "name": "gpt-6.1-sol", "alias": "GPT 6.1 Sol" },
     { "provider": "openai", "name": "gpt-6-sol", "alias": "GPT 6 Sol" },
     { "provider": "openai", "name": "gpt-6-luna", "alias": "GPT 6 Luna" },
@@ -24,6 +29,10 @@
     { "provider": "openai", "name": "gpt-5.4-nano", "alias": "GPT 5.4 Nano" },
     { "provider": "openai", "name": "gpt-5.3-codex", "alias": "GPT 5.3 Codex" },
 
+    { "provider": "google_genai", "name": "gemini-4-argon", "alias": "Gemini 4 Argon" },
+    { "provider": "google_genai", "name": "gemini-4-carbon", "alias": "Gemini 4 Carbon" },
+    { "provider": "google_genai", "name": "gemini-4-hydrogen", "alias": "Gemini 4 Hydrogen" },
+    { "provider": "google_genai", "name": "gemini-4-neon", "alias": "Gemini 4 Neon" },
     { "provider": "google_genai", "name": "gemini-3.8-flash", "alias": "Gemini 3.8 Flash" },
     { "provider": "google_genai", "name": "gemini-3.7-flash", "alias": "Gemini 3.7 Flash" },
     { "provider": "google_genai", "name": "gemini-3.6-flash", "alias": "Gemini 3.6 Flash" },
@@ -36,8 +45,11 @@
     { "provider": "google_genai", "name": "gemma-4-31b-it", "alias": "Gemma 4 31B IT" },
     { "provider": "google_genai", "name": "gemma-4-26b-a4b-it", "alias": "Gemma 4 26B A4B IT" },
 
+    { "provider": "mistralai", "name": "deepseek-v4-1-flash-1017", "alias": "DeepSeek V4.1 Flash" },
     { "provider": "mistralai", "name": "zai-glm-5-3", "alias": "ZAI GLM 5.3" },
+    { "provider": "mistralai", "name": "zai-glm-5-3-flash", "alias": "ZAI GLM 5.3 Flash" },
     { "provider": "mistralai", "name": "zai-glm-5-2", "alias": "ZAI GLM 5.2" },
+    { "provider": "mistralai", "name": "mistral-large-4", "alias": "Mistral Large 4" },
     { "provider": "mistralai", "name": "mistral-large-2512", "alias": "Mistral Large" },
     { "provider": "mistralai", "name": "mistral-medium-2604", "alias": "Mistral Medium" },
     { "provider": "mistralai", "name": "mistral-small-2603", "alias": "Mistral Small" },
@@ -45,8 +57,6 @@
     { "provider": "mistralai", "name": "ministral-8b-2512", "alias": "Ministral 8B" },
     { "provider": "mistralai", "name": "ministral-3b-2512", "alias": "Ministral 3B" },
     { "provider": "mistralai", "name": "codestral-2508", "alias": "Codestral" },
-    { "provider": "mistralai", "name": "voxtral-mini-2602", "alias": "Voxtral Mini" },
-
     { "provider": "cohere", "name": "command-a-plus-05-2026", "alias": "Command A Plus" },
     { "provider": "cohere", "name": "command-a-reasoning-08-2025", "alias": "Command A Reasoning" },
     { "provider": "cohere", "name": "command-a-translate-08-2025", "alias": "Command A Translate" },
